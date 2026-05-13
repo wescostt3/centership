@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CenterShip Elevadores — Desmontagem & Remoção Industrial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --charcoal: #111318;
+    --steel: #1c2028;
+    --iron: #252932;
+    --zinc: #3a3f4a;
+    --ash: #6b7180;
+    --silver: #a8afc0;
+    --fog: #d4d8e2;
+    --white: #f5f6f8;
+    --gold: #f5a623;
+    --gold-deep: #c8841a;
+    --gold-light: #ffd280;
+    --accent: #e8922a;
+    --danger-red: #c0392b;
+    --text-primary: #f0f2f6;
+    --text-secondary: #a8afc0;
+    --text-muted: #6b7180;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 4rem;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,166,35,0.15);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .nav-logo-text .brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo-text .sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--black) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,166,35,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,166,35,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, transparent 30%, rgba(10,10,10,0.85) 80%);
+  }
+
+  .hero-accent-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+  }
+
+  .hero-diag {
+    position: absolute;
+    top: 10%; right: -5%;
+    width: 55%;
+    height: 90%;
+    background: linear-gradient(135deg, rgba(245,166,35,0.06) 0%, transparent 50%);
+    transform: skewX(-8deg);
+    transform-origin: top right;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.12);
+    border: 1px solid rgba(245,166,35,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge span {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(56px, 8vw, 100px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-headline .line-1 { color: var(--white); display: block; }
+  .hero-headline .line-2 { color: var(--gold); display: block; }
+  .hero-headline .line-3 { color: var(--text-secondary); display: block; font-weight: 400; font-size: 0.55em; letter-spacing: 0.05em; margin-top: 0.3em; }
+
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 2rem 0;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(168,175,192,0.3);
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 4rem;
+    bottom: 6rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .hero-stat {
+    text-align: right;
+    border-right: 2px solid var(--gold);
+    padding-right: 1.5rem;
+  }
+
+  .hero-stat .num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 38px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .hero-stat .num .unit { color: var(--gold); }
+
+  .hero-stat .label {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── TICKER ─── */
+  .ticker {
+    background: var(--gold);
+    padding: 0.7rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    display: inline-flex;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    padding: 0 2.5rem;
+  }
+
+  .ticker-sep {
+    color: rgba(0,0,0,0.4);
+    padding: 0 0.5rem;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 58px);
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--white);
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    background: var(--charcoal);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-top: 1.5rem;
+  }
+
+  .about-text p strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--steel);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 2px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .about-card-quote {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 2rem;
+  }
+
+  .about-card-quote em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .founder-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .founder-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--zinc);
+    border: 2px solid var(--gold);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .founder-avatar svg { width: 32px; height: 32px; }
+
+  .founder-info .name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--white);
+  }
+
+  .founder-info .title {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .value-item {
+    background: var(--steel);
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.2rem;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .value-item .v-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .value-item .v-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── SERVICES ─── */
+  .services {
+    background: var(--black);
+  }
+
+  .services-header {
+    max-width: 700px;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.1);
+  }
+
+  .service-card {
+    background: var(--charcoal);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+
+  .service-card:hover { background: var(--steel); }
+
+  .service-card:hover .service-arrow {
+    transform: translate(4px, -4px);
+    color: var(--gold);
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s;
+  }
+
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.5rem;
+    color: var(--gold);
+  }
+
+  .service-num {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: rgba(245,166,35,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  .service-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .service-arrow {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  /* ─── PROCESS ─── */
+  .process {
+    background: var(--charcoal);
+  }
+
+  .process-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 38px;
+    left: calc(12.5% + 20px);
+    right: calc(12.5% + 20px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, rgba(245,166,35,0.2) 100%);
+  }
+
+  .process-step {
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .step-circle {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--steel);
+    border: 2px solid rgba(245,166,35,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .process-step:hover .step-circle {
+    border-color: var(--gold);
+    background: rgba(245,166,35,0.08);
+  }
+
+  .step-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--gold);
+  }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── DIFFERENTIALS ─── */
+  .differentials {
+    background: var(--steel);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .differentials::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .diff-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .diff-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .diff-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--iron);
+    border-radius: 2px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .diff-item:hover { border-color: var(--gold); }
+
+  .diff-check {
+    width: 22px;
+    height: 22px;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .diff-check svg { width: 11px; height: 11px; color: var(--gold); }
+
+  .diff-text .dt { font-weight: 600; font-size: 15px; color: var(--white); margin-bottom: 2px; }
+  .diff-text .dd { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  .diff-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .diff-metric {
+    background: var(--iron);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-radius: 2px;
+    border-top: 2px solid var(--gold);
+  }
+
+  .diff-metric .metric-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .diff-metric .metric-num span { color: var(--gold); }
+
+  .diff-metric .metric-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ─── PORTFOLIO ─── */
+  .portfolio {
+    background: var(--black);
+  }
+
+  .portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 4px;
+  }
+
+  .portfolio-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--steel);
+  }
+
+  .portfolio-item:first-child {
+    grid-row: span 2;
+  }
+
+  .portfolio-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--zinc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-img-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(245,166,35,0.03) 10px,
+        rgba(245,166,35,0.03) 20px
+      );
+  }
+
+  .portfolio-icon { color: rgba(245,166,35,0.2); }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+  .portfolio-overlay-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .portfolio-overlay-sub {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .portfolio-label {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+
+  /* Simulate real photos with SVG patterns */
+  .port-work {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--iron);
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials {
+    background: var(--charcoal);
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testi-card {
+    background: var(--steel);
+    border: 1px solid rgba(245,166,35,0.1);
+    border-radius: 2px;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .testi-card::before {
+    content: '"';
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 80px;
+    color: rgba(245,166,35,0.2);
+    line-height: 1;
+  }
+
+  .testi-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 1rem;
+  }
+
+  .testi-stars span {
+    font-size: 14px;
+    color: var(--gold);
+  }
+
+  .testi-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .testi-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--zinc);
+    border: 2px solid rgba(245,166,35,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .testi-author-name { font-weight: 600; font-size: 14px; color: var(--white); }
+  .testi-author-co { font-size: 12px; color: var(--text-muted); }
+
+  /* ─── FAQ ─── */
+  .faq {
+    background: var(--black);
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .faq-item {
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.04);
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 1.3rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    transition: color 0.2s;
+  }
+
+  .faq-question:hover { color: var(--gold); }
+
+  .faq-arrow {
+    font-size: 20px;
+    color: var(--gold);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    margin-left: 1rem;
+  }
+
+  .faq-item.open .faq-arrow { transform: rotate(45deg); }
+
+  .faq-answer {
+    display: none;
+    padding: 0 1.5rem 1.3rem;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    border-top: 1px solid rgba(245,166,35,0.1);
+  }
+
+  .faq-item.open .faq-answer { display: block; }
+
+  /* ─── CTA BAND ─── */
+  .cta-band {
+    background: var(--gold);
+    padding: 5rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .cta-band-content { position: relative; z-index: 1; }
+
+  .cta-band-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(40px, 6vw, 70px);
+    text-transform: uppercase;
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .cta-band-sub {
+    font-size: 17px;
+    color: rgba(0,0,0,0.6);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .btn-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--black);
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1.1rem 3rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-dark:hover { background: var(--charcoal); transform: translateY(-2px); }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    background: var(--charcoal);
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .contact-icon-wrap {
+    width: 44px;
+    height: 44px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon-wrap svg { width: 20px; height: 20px; color: var(--gold); }
+
+  .contact-item-label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+  .contact-item-value { font-size: 16px; color: var(--white); font-weight: 500; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .form-input {
+    background: var(--steel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+    padding: 0.85rem 1rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: var(--text-muted); }
+
+  textarea.form-input { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    border-radius: 2px;
+    align-self: flex-start;
+    transition: all 0.2s;
+  }
+
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(245,166,35,0.1);
+    padding: 4rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-brand .brand-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+
+  .footer-brand .brand-name span { color: var(--gold); }
+
+  .footer-brand p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-top: 0.8rem;
+    max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+  .footer-copy span { color: var(--gold); }
+
+  .footer-cert {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .cert-badge {
+    background: var(--steel);
+    border: 1px solid rgba(245,166,35,0.2);
+    padding: 0.4rem 0.8rem;
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ─── FLOATING CTA ─── */
+  .floating-cta {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .float-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #25d366;
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.4rem;
+    border-radius: 40px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    transition: all 0.2s;
+  }
+
+  .float-btn:hover { transform: scale(1.05); }
+
+  .float-btn svg { width: 20px; height: 20px; }
+
+  /* ─── SCROLL PROGRESS ─── */
+  .scroll-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--gold);
+    z-index: 200;
+    transition: width 0.1s linear;
+    width: 0%;
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-bar" id="scrollBar"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="6" width="4" height="4" fill="#f5a623"/>
+      <rect x="2" y="13" width="4" height="4" fill="#f5a623" opacity="0.6"/>
+      <rect x="2" y="20" width="4" height="4" fill="#f5a623" opacity="0.3"/>
+      <rect x="2" y="27" width="4" height="4" fill="#f5a623"/>
+      <rect x="2" y="34" width="4" height="4" fill="#f5a623" opacity="0.6"/>
+      <rect x="9" y="2" width="30" height="38" rx="8" stroke="#f0f2f6" stroke-width="2.5" fill="none"/>
+      <path d="M28 16 C28 12 24 10 21 12 C18 14 18 18 21 20 C24 22 24 26 21 28 C18 30 14 28 14 24" stroke="#f5a623" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M32 8 L38 2 M38 2 L32 2 M38 2 L38 8" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="brand">CENTERSHIP</span>
+      <span class="sub">Elevadores</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#about">Empresa</a></li>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#process">Processo</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#contact" class="nav-cta">Solicitar Orçamento</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-diag"></div>
+    <div class="hero-accent-bar"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Especialistas em Remoção Industrial — Rio de Janeiro</span>
+    </div>
+    <h1 class="hero-headline">
+      <span class="line-1">Desmontamos</span>
+      <span class="line-2">o que outros</span>
+      <span class="line-2">não conseguem.</span>
+      <span class="line-3">Elevadores · Estruturas Metálicas · Equipamentos Industriais</span>
+    </h1>
+    <p class="hero-sub">A CenterShip executa projetos de alta complexidade com equipe técnica especializada, equipamentos pesados próprios e zero improviso. Do planejamento à entrega, cada operação com segurança máxima.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        Solicitar Orçamento Gratuito
+      </a>
+      <a href="#portfolio" class="btn-ghost">
+        Ver Projetos Executados →
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">+<span class="unit">500</span></div>
+      <div class="label">Projetos Executados</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">15<span class="unit">+</span></div>
+      <div class="label">Anos de Experiência</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">100<span class="unit">%</span></div>
+      <div class="label">Operações sem Acidentes</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Desmontagem de Elevadores</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Remoção Industrial</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Estruturas Metálicas</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Ferragens & Cabeamentos</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Galpões & Coberturas</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Compra & Venda Industrial</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Limpeza Técnica</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Desmontagem de Elevadores</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Remoção Industrial</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Estruturas Metálicas</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Ferragens & Cabeamentos</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Galpões & Coberturas</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Compra & Venda Industrial</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Limpeza Técnica</span>
+    <span class="ticker-item">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <div class="section-label">Sobre a CenterShip</div>
+    <h2 class="section-title">Força operacional<br>com <em>inteligência</em><br>técnica</h2>
+    <p>A <strong>CenterShip</strong> nasceu da união entre experiência de campo e visão empresarial. Atuamos em projetos de grande porte que exigem planejamento preciso, equipe qualificada e equipamentos robustos — entregando resultados que superam as expectativas dos nossos clientes.</p>
+    <p>Sob a liderança de <strong>Flávio Luiz</strong>, a empresa consolidou sua presença no mercado industrial do Rio de Janeiro, tornando-se referência em desmontagem de elevadores e remoção de estruturas de alta complexidade.</p>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="v-title">Segurança</div>
+        <div class="v-desc">Zero acidentes em todas as operações executadas</div>
+      </div>
+      <div class="value-item">
+        <div class="v-title">Agilidade</div>
+        <div class="v-desc">Prazos cumpridos com eficiência máxima</div>
+      </div>
+      <div class="value-item">
+        <div class="v-title">Precisão</div>
+        <div class="v-desc">Planejamento técnico detalhado antes de cada projeto</div>
+      </div>
+      <div class="value-item">
+        <div class="v-title">Transparência</div>
+        <div class="v-desc">Relatórios completos e comunicação direta</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-visual">
+    <div class="about-card">
+      <div class="about-card-quote">"Cada projeto é tratado como <em>único</em>. Planejamos cada detalhe antes de colocar o primeiro operador em campo."</div>
+      <div class="founder-row">
+        <div class="founder-avatar">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="10" r="7" fill="#f5a623" opacity="0.4"/>
+            <path d="M4 28 C4 22 9 18 16 18 C23 18 28 22 28 28" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="founder-info">
+          <div class="name">Flávio Luiz</div>
+          <div class="title">Fundador & Diretor Técnico</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">O que fazemos</div>
+      <h2 class="section-title">Serviços de<br><em>Alta Complexidade</em></h2>
+    </div>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="14" y="4" width="20" height="40" rx="2" stroke-width="2"/>
+        <line x1="20" y1="12" x2="28" y2="12"/>
+        <line x1="20" y1="20" x2="28" y2="20"/>
+        <line x1="20" y1="28" x2="28" y2="28"/>
+        <rect x="20" y="32" width="8" height="10" rx="1"/>
+        <line x1="4" y1="4" x2="14" y2="4"/>
+        <line x1="4" y1="44" x2="14" y2="44"/>
+        <path d="M8 4 L8 44" stroke-dasharray="3 3"/>
+      </svg>
+      <h3 class="service-title">Desmontagem & Montagem de Elevadores</h3>
+      <p class="service-desc">Executamos a desmontagem completa de elevadores elétricos, hidráulicos e de carga, com equipe certificada e processos de segurança rigorosos em qualquer tipo de edificação.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 36 L8 20 L24 8 L40 20 L40 36 Z" stroke-width="2"/>
+        <rect x="18" y="28" width="12" height="12"/>
+        <line x1="4" y1="36" x2="44" y2="36" stroke-width="2"/>
+        <path d="M24 8 L24 2 M20 2 L28 2" stroke-width="2"/>
+      </svg>
+      <h3 class="service-title">Remoção Industrial de Equipamentos</h3>
+      <p class="service-desc">Operações de movimentação, desinstalação e remoção de máquinas e equipamentos industriais de grande porte, com guindastes e veículos especializados.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="4" y="8" width="40" height="6" rx="1" stroke-width="2"/>
+        <rect x="4" y="22" width="40" height="6" rx="1" stroke-width="2"/>
+        <rect x="4" y="36" width="40" height="6" rx="1" stroke-width="2"/>
+        <line x1="14" y1="14" x2="14" y2="22"/>
+        <line x1="34" y1="14" x2="34" y2="22"/>
+        <line x1="14" y1="28" x2="14" y2="36"/>
+        <line x1="34" y1="28" x2="34" y2="36"/>
+      </svg>
+      <h3 class="service-title">Desmontagem de Estruturas Metálicas</h3>
+      <p class="service-desc">Desmontagem de galpões, coberturas metálicas, treliças, passarelas e estruturas de aço com segurança total e aproveitamento máximo do material.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 40 C8 40 12 20 24 20 C36 20 40 40 40 40" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="24" cy="14" r="6" stroke-width="2"/>
+        <line x1="4" y1="40" x2="44" y2="40" stroke-width="2"/>
+        <path d="M18 20 L12 40 M30 20 L36 40" stroke-dasharray="2 2"/>
+      </svg>
+      <h3 class="service-title">Retirada de Materiais Ferrosos</h3>
+      <p class="service-desc">Coleta, separação e destinação adequada de materiais ferrosos e não ferrosos, oferecendo contrapartida financeira pelo material removido em projetos qualificados.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="6" y="6" width="36" height="36" rx="2" stroke-width="2"/>
+        <path d="M6 20 L42 20" stroke-width="1.5"/>
+        <path d="M6 34 L42 34" stroke-width="1.5"/>
+        <path d="M20 6 L20 42" stroke-width="1.5"/>
+        <path d="M34 6 L34 42" stroke-width="1.5"/>
+        <circle cx="13" cy="13" r="2" fill="currentColor"/>
+        <circle cx="27" cy="27" r="2" fill="currentColor"/>
+        <circle cx="41" cy="13" r="2" fill="currentColor"/>
+      </svg>
+      <h3 class="service-title">Limpeza Técnica & Remoção de Ferragens</h3>
+      <p class="service-desc">Limpeza técnica especializada em prédios em reforma, remoção de ferragens embutidas, tubulações obsoletas e infraestrutura metálica em desuso.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 8 L8 40 L16 40 L16 8 Z" stroke-width="2"/>
+        <path d="M16 8 C24 8 28 16 36 16 L36 40 L16 40" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M36 16 L44 12 L44 36 L36 40" stroke-width="1.5" stroke-linejoin="round"/>
+        <line x1="20" y1="24" x2="28" y2="24"/>
+        <line x1="20" y1="30" x2="28" y2="30"/>
+      </svg>
+      <h3 class="service-title">Remoção de Cabeamentos & Infraestrutura</h3>
+      <p class="service-desc">Desinstalação de cabos elétricos, eletrocalhas, bandejas, eletrodutos e toda a infraestrutura metálica de telecomunicações e energia elétrica.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header">
+    <div>
+      <div class="section-label">Como trabalhamos</div>
+      <h2 class="section-title">Processo <em>técnico</em><br>sem improviso</h2>
+    </div>
+    <p style="max-width: 360px; font-size: 15px; color: var(--text-secondary); font-weight: 300; line-height: 1.7;">Cada projeto segue um protocolo rigoroso que garante segurança operacional e cumprimento de prazos.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-circle"><span class="step-num">01</span></div>
+      <div class="step-title">Vistoria Técnica</div>
+      <p class="step-desc">Análise completa do local, equipamentos e riscos operacionais antes de qualquer proposta.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle"><span class="step-num">02</span></div>
+      <div class="step-title">Proposta & Planejamento</div>
+      <p class="step-desc">Elaboração de cronograma detalhado, seleção da equipe e logística de equipamentos.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle"><span class="step-num">03</span></div>
+      <div class="step-title">Execução Segura</div>
+      <p class="step-desc">Operação com EPIs completos, sinalização e supervisão técnica em tempo integral.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle"><span class="step-num">04</span></div>
+      <div class="step-title">Entrega & Relatório</div>
+      <p class="step-desc">Área limpa, documentação completa e relatório fotográfico de toda a operação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENTIALS -->
+<section class="differentials">
+  <div class="diff-layout">
+    <div>
+      <div class="section-label">Por que a CenterShip</div>
+      <h2 class="section-title">Diferenciais que<br>fazem a <em>diferença</em></h2>
+      <ul class="diff-list" style="margin-top: 2.5rem;">
+        <li class="diff-item">
+          <div class="diff-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6 L5 9 L10 3"/></svg></div>
+          <div class="diff-text">
+            <div class="dt">Equipe própria especializada</div>
+            <div class="dd">Profissionais treinados internamente, não terceirizados. Conhecemos cada operação.</div>
+          </div>
+        </li>
+        <li class="diff-item">
+          <div class="diff-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6 L5 9 L10 3"/></svg></div>
+          <div class="diff-text">
+            <div class="dt">Frota própria de equipamentos pesados</div>
+            <div class="dd">Caminhão munck, carretas e equipamentos de movimentação prontos para qualquer projeto.</div>
+          </div>
+        </li>
+        <li class="diff-item">
+          <div class="diff-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6 L5 9 L10 3"/></svg></div>
+          <div class="diff-text">
+            <div class="dt">Compra o material removido</div>
+            <div class="dd">Em projetos qualificados, pagamos pelo material ferroso — reduzindo o custo final do cliente.</div>
+          </div>
+        </li>
+        <li class="diff-item">
+          <div class="diff-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6 L5 9 L10 3"/></svg></div>
+          <div class="diff-text">
+            <div class="dt">Prazo garantido em contrato</div>
+            <div class="dd">Cumprimos o que prometemos. Nosso histórico de +500 projetos comprova.</div>
+          </div>
+        </li>
+        <li class="diff-item">
+          <div class="diff-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6 L5 9 L10 3"/></svg></div>
+          <div class="diff-text">
+            <div class="dt">Protocolo rígido de segurança</div>
+            <div class="dd">NR-18, NR-35, PPRA/PCMSO e toda a documentação de segurança em dia.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="diff-visual">
+      <div class="diff-metric">
+        <div class="metric-num">+<span>500</span></div>
+        <div class="metric-label">Projetos concluídos</div>
+      </div>
+      <div class="diff-metric">
+        <div class="metric-num">15<span>+</span></div>
+        <div class="metric-label">Anos no mercado</div>
+      </div>
+      <div class="diff-metric">
+        <div class="metric-num">0</div>
+        <div class="metric-label">Acidentes registrados</div>
+      </div>
+      <div class="diff-metric">
+        <div class="metric-num">100<span>%</span></div>
+        <div class="metric-label">Clientes satisfeitos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <div class="section-label">Projetos executados</div>
+      <h2 class="section-title">Portfólio de <em>Operações</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost">Ver todos os projetos →</a>
+  </div>
+
+  <div class="portfolio-grid">
+    <!-- Large left item -->
+    <div class="portfolio-item">
+      <div class="port-work">
+        <svg viewBox="0 0 400 560" fill="none" width="100%" height="100%">
+          <rect width="400" height="560" fill="#1c2028"/>
+          <rect x="50" y="40" width="300" height="440" rx="4" stroke="#3a3f4a" stroke-width="2" fill="#252932"/>
+          <!-- Crane arm -->
+          <line x1="200" y1="40" x2="200" y2="0" stroke="#f5a623" stroke-width="3"/>
+          <line x1="200" y1="20" x2="320" y2="80" stroke="#f5a623" stroke-width="3"/>
+          <line x1="260" y1="50" x2="260" y2="200" stroke="#6b7180" stroke-width="2" stroke-dasharray="4 4"/>
+          <!-- Equipment boxes -->
+          <rect x="140" y="200" width="120" height="80" rx="2" fill="#111318" stroke="#f5a623" stroke-width="1.5"/>
+          <rect x="160" y="220" width="30" height="20" rx="1" fill="#f5a623" opacity="0.3"/>
+          <rect x="210" y="215" width="30" height="30" rx="1" fill="#f5a623" opacity="0.2"/>
+          <!-- Workers -->
+          <circle cx="160" cy="380" r="12" fill="#3a3f4a"/>
+          <circle cx="240" cy="380" r="12" fill="#3a3f4a"/>
+          <rect x="148" y="392" width="24" height="40" rx="2" fill="#252932" stroke="#6b7180" stroke-width="1"/>
+          <rect x="228" y="392" width="24" height="40" rx="2" fill="#252932" stroke="#6b7180" stroke-width="1"/>
+          <!-- Hard hats -->
+          <path d="M148 380 Q160 368 172 380" fill="#f5a623" opacity="0.8"/>
+          <path d="M228 380 Q240 368 252 380" fill="#f5a623" opacity="0.5"/>
+          <!-- Floor -->
+          <rect x="50" y="480" width="300" height="20" fill="#111318"/>
+          <line x1="50" y1="480" x2="350" y2="480" stroke="#3a3f4a" stroke-width="1"/>
+          <!-- CenterShip text watermark -->
+          <text x="200" y="540" text-anchor="middle" font-size="10" fill="#3a3f4a" letter-spacing="3">CENTERSHIP</text>
+        </svg>
+      </div>
+      <div class="portfolio-label">Remoção Completa</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Desmontagem de Gerador Industrial — Centro RJ</div>
+        <div class="portfolio-overlay-sub">Remoção com munck · 48h de operação</div>
+      </div>
+    </div>
+
+    <!-- Top right -->
+    <div class="portfolio-item">
+      <div class="port-work">
+        <svg viewBox="0 0 300 280" fill="none" width="100%" height="100%">
+          <rect width="300" height="280" fill="#252932"/>
+          <!-- Elevator shaft -->
+          <rect x="80" y="10" width="140" height="260" fill="#111318" stroke="#3a3f4a" stroke-width="1.5"/>
+          <rect x="95" y="20" width="110" height="180" fill="#1c2028" stroke="#f5a623" stroke-width="1" opacity="0.5"/>
+          <!-- Cables -->
+          <line x1="130" y1="10" x2="130" y2="200" stroke="#6b7180" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <line x1="150" y1="10" x2="150" y2="200" stroke="#6b7180" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <line x1="170" y1="10" x2="170" y2="200" stroke="#6b7180" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <!-- Elevator cab -->
+          <rect x="100" y="140" width="100" height="70" rx="2" fill="#252932" stroke="#f5a623" stroke-width="2"/>
+          <rect x="140" y="140" width="20" height="70" fill="#1c2028"/>
+          <!-- Chain -->
+          <circle cx="150" cy="40" r="8" stroke="#f5a623" stroke-width="2" fill="none"/>
+          <circle cx="150" cy="58" r="8" stroke="#f5a623" stroke-width="2" fill="none"/>
+          <text x="150" y="258" text-anchor="middle" font-size="9" fill="#3a3f4a" letter-spacing="2">ELEVADORES</text>
+        </svg>
+      </div>
+      <div class="portfolio-label">Elevadores</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Desmontagem Residencial 4 Paradas</div>
+        <div class="portfolio-overlay-sub">Elevador elétrico · 15 dias úteis</div>
+      </div>
+    </div>
+
+    <!-- Bottom right -->
+    <div class="portfolio-item">
+      <div class="port-work">
+        <svg viewBox="0 0 300 280" fill="none" width="100%" height="100%">
+          <rect width="300" height="280" fill="#1c2028"/>
+          <!-- Steel structure -->
+          <line x1="40" y1="260" x2="40" y2="40" stroke="#3a3f4a" stroke-width="8" stroke-linecap="round"/>
+          <line x1="260" y1="260" x2="260" y2="40" stroke="#3a3f4a" stroke-width="8" stroke-linecap="round"/>
+          <line x1="150" y1="260" x2="150" y2="40" stroke="#3a3f4a" stroke-width="6" stroke-linecap="round"/>
+          <!-- Horizontal beams -->
+          <line x1="40" y1="40" x2="260" y2="40" stroke="#f5a623" stroke-width="6" stroke-linecap="round"/>
+          <line x1="40" y1="120" x2="260" y2="120" stroke="#4a5060" stroke-width="4"/>
+          <line x1="40" y1="200" x2="260" y2="200" stroke="#4a5060" stroke-width="4"/>
+          <!-- Diagonals -->
+          <line x1="40" y1="40" x2="150" y2="120" stroke="#3a3f4a" stroke-width="2" opacity="0.6"/>
+          <line x1="150" y1="40" x2="40" y2="120" stroke="#3a3f4a" stroke-width="2" opacity="0.6"/>
+          <line x1="150" y1="120" x2="260" y2="200" stroke="#3a3f4a" stroke-width="2" opacity="0.6"/>
+          <line x1="260" y1="120" x2="150" y2="200" stroke="#3a3f4a" stroke-width="2" opacity="0.6"/>
+          <!-- Workers at base -->
+          <circle cx="100" cy="248" r="8" fill="#3a3f4a"/>
+          <circle cx="200" cy="248" r="8" fill="#3a3f4a"/>
+          <path d="M92 248 Q100 240 108 248" fill="#f5a623" opacity="0.7"/>
+          <text x="150" y="278" text-anchor="middle" font-size="9" fill="#3a3f4a" letter-spacing="2">ESTRUTURAS</text>
+        </svg>
+      </div>
+      <div class="portfolio-label">Estruturas Metálicas</div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-title">Desmontagem de Galpão Industrial</div>
+        <div class="portfolio-overlay-sub">Estrutura metálica · 8.500m²</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">O que dizem nossos clientes</div>
+  <h2 class="section-title">Confiança <em>comprovada</em><br>em campo</h2>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testi-text">"A CenterShip executou a desmontagem do nosso elevador com extrema profissionalidade. Cumpriram o prazo à risca e deixaram o local impecável. Recomendo sem hesitar."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RC</div>
+        <div>
+          <div class="testi-author-name">Ricardo Cardoso</div>
+          <div class="testi-author-co">Síndico — Condomínio Residencial, Centro/RJ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testi-text">"Contratamos para remoção de equipamentos industriais pesados. Operação complexa que eles resolveram em tempo recorde. Equipe muito competente e segura."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AM</div>
+        <div>
+          <div class="testi-author-name">André Menezes</div>
+          <div class="testi-author-co">Gerente de Operações — Indústria Química, RJ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testi-text">"Excelente custo-benefício. Além de fazerem a remoção, ainda compraram o material ferroso, o que reduziu significativamente o nosso custo total de reforma."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">FS</div>
+        <div>
+          <div class="testi-author-name">Fernanda Souza</div>
+          <div class="testi-author-co">Engenheira Civil — Construtora São Paulo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-layout">
+    <div>
+      <div class="section-label">Perguntas frequentes</div>
+      <h2 class="section-title">Dúvidas<br><em>comuns</em></h2>
+      <p style="margin-top: 1.5rem; font-size: 15px; color: var(--text-secondary); line-height: 1.7; font-weight: 300;">Não encontrou sua resposta? Entre em contato direto com nossa equipe técnica.</p>
+      <a href="#contact" class="btn-primary" style="margin-top: 2rem; display: inline-flex;">Falar com especialista</a>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Quais tipos de elevadores a CenterShip desmonta?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">Desmontamos todos os tipos: elevadores elétricos residenciais, comerciais e de carga, elevadores hidráulicos, monta-cargas e plataformas elevatórias. Atendemos de 2 a 30+ paradas.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          A CenterShip realmente paga pelo material removido?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">Sim! Em projetos qualificados, avaliamos o material ferroso e não ferroso e podemos oferecer contrapartida financeira pelo material, reduzindo o custo da operação para o cliente. Isso é avaliado na vistoria técnica prévia.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Qual o prazo médio para executar uma desmontagem?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">Depende do porte do projeto. Um elevador residencial standard leva de 5 a 15 dias úteis. Projetos industriais de maior porte são cronogramados individualmente na fase de planejamento. O prazo é sempre garantido em contrato.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          A empresa possui toda a documentação de segurança?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">Sim. Mantemos PPRA, PCMSO, laudos técnicos, NR-18 (trabalho em construção civil), NR-35 (trabalho em altura), além de toda a documentação de EPIs e treinamentos de nossa equipe sempre atualizados.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Como solicito um orçamento?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">Preencha o formulário nesta página ou entre em contato pelo WhatsApp. Nossa equipe técnica agenda uma vistoria gratuita e apresenta a proposta comercial detalhada em até 48 horas após a visita.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Atendem somente no Rio de Janeiro?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-answer">Nossa base de operações é no Rio de Janeiro, mas realizamos projetos em todo o estado e atendemos demandas especiais em outras regiões do Brasil mediante análise prévia. Entre em contato para verificar disponibilidade.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-content">
+    <h2 class="cta-band-title">Tem um projeto<br>em mente?</h2>
+    <p class="cta-band-sub">Fale com nossa equipe técnica e receba uma proposta personalizada em 48h.</p>
+    <a href="#contact" class="btn-dark">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      Solicitar Vistoria Gratuita
+    </a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-layout">
+    <div>
+      <div class="section-label">Fale conosco</div>
+      <h2 class="section-title">Solicite seu<br><em>Orçamento</em></h2>
+      <p style="margin-top: 1.5rem; font-size: 15px; color: var(--text-secondary); line-height: 1.8; font-weight: 300;">Nossa equipe técnica está pronta para analisar seu projeto e apresentar a melhor solução. Atendimento de segunda a sábado.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">WhatsApp / Telefone</div>
+            <div class="contact-item-value">(21) 99999-0000</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">E-mail</div>
+            <div class="contact-item-value">contato@centership.com.br</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Localização</div>
+            <div class="contact-item-value">Rio de Janeiro — RJ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nome completo</label>
+          <input type="text" class="form-input" placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label class="form-label">WhatsApp</label>
+          <input type="tel" class="form-input" placeholder="(21) 00000-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input type="email" class="form-input" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tipo de serviço</label>
+        <select class="form-input">
+          <option value="" disabled selected>Selecione o serviço</option>
+          <option>Desmontagem de elevador</option>
+          <option>Remoção de equipamentos industriais</option>
+          <option>Desmontagem de estrutura metálica</option>
+          <option>Retirada de materiais ferrosos</option>
+          <option>Limpeza técnica</option>
+          <option>Outro serviço</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descreva seu projeto</label>
+        <textarea class="form-input" placeholder="Descreva brevemente o projeto, localização e urgência..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">
+        Enviar Solicitação →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="brand-name">CENTER<span>SHIP</span></div>
+      <p>Especialistas em desmontagem de elevadores e remoção industrial. Operações seguras, equipe técnica e resultado garantido no Rio de Janeiro e região.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul class="footer-links">
+        <li><a href="#services">Desmontagem de Elevadores</a></li>
+        <li><a href="#services">Remoção Industrial</a></li>
+        <li><a href="#services">Estruturas Metálicas</a></li>
+        <li><a href="#services">Materiais Ferrosos</a></li>
+        <li><a href="#services">Limpeza Técnica</a></li>
+        <li><a href="#services">Cabeamentos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul class="footer-links">
+        <li><a href="#about">Sobre Nós</a></li>
+        <li><a href="#process">Nosso Processo</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul class="footer-links">
+        <li><a href="#">(21) 99999-0000</a></li>
+        <li><a href="#">contato@centership.com.br</a></li>
+        <li><a href="#">Rio de Janeiro — RJ</a></li>
+        <li><a href="#">Seg–Sáb: 7h–18h</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <span>CenterShip Elevadores</span>. Todos os direitos reservados.</div>
+    <div class="footer-cert">
+      <span class="cert-badge">NR-18</span>
+      <span class="cert-badge">NR-35</span>
+      <span class="cert-badge">PPRA/PCMSO</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="floating-cta">
+  <a href="https://wa.me/5521999990000" class="float-btn" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Falar no WhatsApp
+  </a>
+</div>
+
+<script>
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('scrollBar').style.width = scrolled + '%';
+  });
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Form submit
+  function submitForm() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'Enviado! ✓ Nossa equipe entrará em contato.';
+    btn.style.background = '#2ecc71';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = 'Enviar Solicitação →';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 4000);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .testi-card, .diff-metric, .process-step').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
